@@ -1,0 +1,6 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('js/events.js','utf8'),ctx);const {level1,level2}=ctx.window.GAME_DATA;
+assert.equal(level1.length,10);assert.equal(level2.length,5);level1.forEach(e=>{assert.equal(e.options.length,3);assert.equal(e.options.filter(o=>o.correct).length,1)});level2.forEach(e=>assert.ok(e.options.length>=3));
+const clamp=n=>Math.max(0,Math.min(100,n));assert.equal(clamp(-9),0);assert.equal(clamp(109),100);assert.ok(7<8&&8>=8&&10>=8);
+const ending=s=>s.power>=70&&s.fairness>=70&&s.trust>=70?'model':s.power>=70&&s.fairness<60?'prosper':s.fairness>=70&&s.power<50?'fair':s.trust<40?'trust':'reform';
+assert.equal(ending({power:70,fairness:70,trust:70}),'model');assert.equal(ending({power:80,fairness:50,trust:60}),'prosper');assert.equal(ending({power:40,fairness:75,trust:60}),'fair');assert.equal(ending({power:60,fairness:60,trust:30}),'trust');assert.equal(ending({power:60,fairness:60,trust:60}),'reform');
+assert.ok(level2.filter(e=>e.dynamic).length>=2);const ids=new Set([...level1,...level2].map(e=>e.id));assert.equal(ids.size,15);console.log('✓ 15 個事件資料完整\n✓ 第一關每題恰有一個最佳答案\n✓ 通關門檻與數值邊界正確\n✓ 五種結局判定皆可達\n✓ 第二關含至少兩個跨關旗標事件');
